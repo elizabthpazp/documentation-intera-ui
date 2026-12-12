@@ -1,17 +1,24 @@
 ---
 title: InkDuos
+customizable: true
 description: Select an ink pair and copy its colors as CSS variables.
 ---
 
 ## Preview
 
-Select a swatch and press “Copiar CSS” to copy `--intera-ink` and `--intera-overprint`. You can also tab to the swatches and use the arrow keys to change pairs.
+Select a swatch and press “Copy CSS” to copy `--intera-ink` and `--intera-overprint`. You can also tab to the swatches and use the arrow keys to change pairs.
 
 <ComponentExample name="ink-duos" />
 
+## Customization
+
+The accent highlights the active swatch. Customize its outline with `styles.selectedSwatch` and set the ink colors to copy in `options`.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
 See how changing the ink pair affects the print in the [Print workshop](/en/docs/getting-started/components/print-workshop).
 
-## Example
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -27,3 +34,19 @@ Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` install
 | `value` | `string` | — | Selected pair ID in controlled mode. Selection starts with the first pair. |
 | `onChange` | `(id: string) => void` | — | Receives the chosen pair ID. |
 | `label` | `string` | `"Dúo de tintas"` | Legend for the swatch group. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Replacement icon components. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof InkDuos>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `options`, `option`, `input`, `swatch`, `name`, `footer`, `colors`, `copyButton`, `copyLabel`, `manual`, `code`, `selectedSwatch`.
+- `Label` · `copy`, `copied`, `manual`.
+- `Icon` · `Check`, `Copy`.

@@ -1,17 +1,24 @@
 ---
 title: PressPrint
+customizable: true
 description: Print a two-ink plate, adjust its registration and download the poster as a PNG.
 ---
 
 ## Preview
 
-Drag horizontally across the print to shift the second ink. With a keyboard, tab to “Registro de tinta” and use the arrow keys. “Descargar PNG” saves the current design at 2400 px wide, preserving the preview’s aspect ratio.
+Drag horizontally across the print to shift the second ink. With a keyboard, tab to “Ink registration” and use the arrow keys. “Download PNG” saves the current design at 2400 px wide, preserving the preview’s aspect ratio.
 
 <ComponentExample name="press-print" />
 
+## Customization
+
+Edit the poster brand and typeface. `posterStyle` sets the paper and canvas lettering for both the preview and PNG. `theme` and `styles` customize the controls.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
 Choose the plate and both inks in the [Print workshop](/en/docs/getting-started/components/print-workshop).
 
-## Example
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -28,3 +35,21 @@ Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` install
 | `edition` | `string` | `"01"` | Proof number or name. |
 | `defaultOffset` | `number` | `5` | Initial registration in whole units from −20 to 20. |
 | `onOffsetChange` | `(offset: number) => void` | — | Receives the new registration as it changes. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Replacement icon components. |
+| `posterStyle` | `PosterStyle` | — | Optional string fields used in the print. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof PressPrint>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `poster`, `canvas`, `controls`, `label`, `slider`, `value`, `downloadButton`, `error`.
+- `Label` · `poster`, `download`, `offset`, `register`, `error`.
+- `Icon` · `Download`, `MoveHorizontal`.
+- `PosterStyle` · `paper`, `brand`, `editionLabel`, `brandFont`, `editionFont`, `titleFont`.

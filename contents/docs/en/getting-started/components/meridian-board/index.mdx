@@ -1,15 +1,22 @@
 ---
 title: MeridianBoard
+customizable: true
 description: Compare the local date and time in three cities for the same UTC instant.
 ---
 
 ## Preview
 
-At 16:00 UTC on January 15, 2026, it is 17:00 in Madrid, 10:00 in Mexico City and 01:00 **on January 16** in Tokyo. Change “Fecha UTC” and “Hora UTC” to compare the local times and dates in all three cities.
+At 16:00 UTC on January 15, 2026, it is 17:00 in Madrid, 10:00 in Mexico City and 01:00 **on January 16** in Tokyo. Change “UTC date” and “UTC time” to compare the local times and dates in all three cities.
 
 <ComponentExample name="meridian-board" />
 
-## Example
+## Customization
+
+Use `theme.primary` for the day indicator and `theme.track` for night. Adjust date formatting with `locale` and highlight the time with `styles.time`.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -24,5 +31,20 @@ All props are optional.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
 | `zones` | `string[][]` | The three zones below | Ordered list of `[city, IANA time zone]` pairs. |
 | `initialDate` | `string` | — | Initial UTC date in `YYYY-MM-DD` format. When omitted, the component uses the current UTC date on mount. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `locale` | `string` | `"es-ES"` | Locale used by `Intl`. |
 
 The default zones are Madrid (`Europe/Madrid`), Ciudad de México (`America/Mexico_City`) and Tokio (`Asia/Tokyo`).
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof MeridianBoard>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `controls`, `label`, `input`, `results`, `error`, `row`, `city`, `indicator`, `details`, `time`, `date`, `day`, `night`.
+- `Label` · `heading`, `date`, `time`, `error`.

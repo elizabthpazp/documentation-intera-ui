@@ -102,7 +102,7 @@ export default async function RootLayout({
         className={`${sansFont.variable} ${monoFont.variable} font-regular antialiased tracking-wide`}
         suppressHydrationWarning
       >
-        <LanguageProvider>
+        <LanguageProvider initialLang={locale}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

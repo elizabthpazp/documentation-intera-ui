@@ -13,16 +13,10 @@ type LanguageContextType = {
 
 const LanguageContext = React.createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children, initialLang }: { children: React.ReactNode; initialLang: Lang }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [lang, setLangState] = React.useState<Lang>(() => {
-    if (typeof window !== "undefined") {
-      const seg = window.location.pathname.split("/")[1];
-      if (seg === "es" || seg === "en") return seg as Lang;
-    }
-    return "es";
-  });
+  const [lang, setLangState] = React.useState(initialLang);
 
   React.useEffect(() => {
     const seg = window.location.pathname.split("/")[1];

@@ -1,5 +1,6 @@
 ---
 title: MeridianBoard
+customizable: true
 description: Compara la fecha y la hora local de tres ciudades a partir de un mismo instante UTC.
 ---
 
@@ -9,7 +10,13 @@ El 15 de enero de 2026 a las 16:00 UTC son las 17:00 en Madrid, las 10:00 en Ciu
 
 <ComponentExample name="meridian-board" />
 
-## Ejemplo
+## Personalización
+
+Usa `theme.primary` para el indicador de día y `theme.track` para el de noche. Puedes cambiar el formato de las fechas con `locale` y destacar la hora con `styles.time`.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -24,5 +31,20 @@ Todas las propiedades son opcionales.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
 | `zones` | `string[][]` | Las tres zonas de abajo | Lista de pares `[ciudad, zona IANA]`, en orden de presentación. |
 | `initialDate` | `string` | — | Fecha UTC inicial en formato `YYYY-MM-DD`. Si se omite, se usa la fecha UTC actual al montar. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+| `locale` | `string` | `"es-ES"` | Configuración regional para `Intl`. |
 
 Las zonas predeterminadas son Madrid (`Europe/Madrid`), Ciudad de México (`America/Mexico_City`) y Tokio (`Asia/Tokyo`).
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof MeridianBoard>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `controls`, `label`, `input`, `results`, `error`, `row`, `city`, `indicator`, `details`, `time`, `date`, `day`, `night`.
+- `Label` · `heading`, `date`, `time`, `error`.

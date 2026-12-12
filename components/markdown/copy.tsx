@@ -28,9 +28,9 @@ export default function Copy({ content, label }: { content: string; label?: stri
       onClick={handleCopy}
     >
       {isCopied ? (
-        <CheckIcon className="w-3 h-3" />
+        <CheckIcon aria-hidden className="w-3 h-3" />
       ) : (
-        <CopyIcon className="w-3 h-3" />
+        <CopyIcon aria-hidden className="w-3 h-3" />
       )}
       {label && <span aria-live="polite">{isCopied ? (lang === "es" ? "Copiado" : "Copied") : label}</span>}
     </Button>

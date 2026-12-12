@@ -1,5 +1,6 @@
 ---
 title: PressPrint
+customizable: true
 description: Estampa una matriz a dos tintas, ajusta el registro y descarga el cartel en PNG.
 ---
 
@@ -9,9 +10,15 @@ Arrastra la estampa en horizontal para desplazar la segunda tinta. Con el teclad
 
 <ComponentExample name="press-print" />
 
+## Personalización
+
+Modifica la marca y la tipografía del cartel. `posterStyle` controla el papel y los textos del lienzo, que también se exportan al PNG. `theme` y `styles` cambian los controles.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
 Elige la matriz y las dos tintas en el [Taller de impresión](/es/docs/getting-started/components/print-workshop).
 
-## Ejemplo
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -28,3 +35,21 @@ Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` inst
 | `edition` | `string` | `"01"` | Número o nombre de la prueba. |
 | `defaultOffset` | `number` | `5` | Registro inicial en unidades enteras, de −20 a 20. |
 | `onOffsetChange` | `(offset: number) => void` | — | Recibe el nuevo registro durante el ajuste. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Componentes que sustituyen los iconos. |
+| `posterStyle` | `PosterStyle` | — | Campos opcionales de tipo `string` para la impresión. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof PressPrint>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `poster`, `canvas`, `controls`, `label`, `slider`, `value`, `downloadButton`, `error`.
+- `Label` · `poster`, `download`, `offset`, `register`, `error`.
+- `Icon` · `Download`, `MoveHorizontal`.
+- `PosterStyle` · `paper`, `brand`, `editionLabel`, `brandFont`, `editionFont`, `titleFont`.

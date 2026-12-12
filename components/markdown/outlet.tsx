@@ -1,6 +1,7 @@
 import { BaseMdxFrontmatter, getAllChilds } from "@/lib/markdown";
 import Link from "next/link";
 import { cookies, headers } from "next/headers";
+import { SlidersHorizontal } from "lucide-react";
 
 export default async function Outlet({ path }: { path: string }) {
   if (!path) throw new Error("path not provided");
@@ -19,15 +20,15 @@ export default async function Outlet({ path }: { path: string }) {
   return (
     <div className="grid md:grid-cols-2 gap-5">
       {output.map((child) => (
-        <ChildCard {...child} key={child.title} />
+        <ChildCard {...child} lang={lang} key={child.title} />
       ))}
     </div>
   );
 }
 
-type ChildCardProps = BaseMdxFrontmatter & { href: string };
+type ChildCardProps = BaseMdxFrontmatter & { href: string; lang: string };
 
-function ChildCard({ description, href, title }: ChildCardProps) {
+function ChildCard({ description, href, title, customizable, lang }: ChildCardProps) {
   return (
     <Link
       href={href}
@@ -35,6 +36,12 @@ function ChildCard({ description, href, title }: ChildCardProps) {
     >
       <h4 className="!my-0">{title}</h4>
       <p className="text-sm text-muted-foreground !my-0">{description}</p>
+      {customizable && (
+        <span className="mt-auto flex items-center gap-1.5 pt-3 text-xs font-medium">
+          <SlidersHorizontal size={14} aria-hidden />
+          {lang === "es" ? "Personalizar en vivo" : "Customize live"}
+        </span>
+      )}
     </Link>
   );
 }

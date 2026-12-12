@@ -1,15 +1,22 @@
 ---
 title: FocusDial
+customizable: true
 description: Start a timer, pause it and receive a notification when the session ends.
 ---
 
 ## Preview
 
-Press “Iniciar”. Once the timer drops below 00:06, press “Pausar” and then “Continuar”. At 00:00, `onComplete` increments the “Sesiones completadas” counter. Run another session to see the count go from one to two.
+Press “Start”. Once the timer drops below 00:06, press “Pause” and then “Resume”. At 00:00, `onComplete` increments the “Session complete” counter. Run another session to see the count go from one to two.
 
 <ComponentExample name="focus-dial" />
 
-## Example
+## Customization
+
+Start the timer and switch themes. `theme.primary` colors the progress arc and `theme.track` sets the rest of the ring. `styles.running` styles the button while the timer runs.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -24,3 +31,17 @@ All props are optional.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
 | `minutes` | `number` | `25` | Duration in minutes. Fractional values are supported, so `0.1` gives a six-second session. |
 | `onComplete` | `() => void` | — | Called when the timer reaches zero. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof FocusDial>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `ring`, `timer`, `status`, `controls`, `toggleButton`, `resetButton`, `running`.
+- `Label` · `heading`, `complete`, `running`, `ready`, `paused`, `pause`, `start`, `resume`, `reset`.

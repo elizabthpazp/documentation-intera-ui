@@ -1,5 +1,6 @@
 ---
 title: ShadowBench
+customizable: true
 description: Ajusta una sombra y copia la declaración CSS que reproduce la vista previa.
 ---
 
@@ -9,7 +10,13 @@ Mueve «Horizontal», «Vertical» y «Desenfoque», o enfoca cada deslizador y 
 
 <ComponentExample name="shadow-bench" />
 
-## Ejemplo
+## Personalización
+
+El acento de esta demo cambia tanto `color`, que se copia en el CSS, como `theme.primary`, que colorea los deslizadores. `theme.shadow` aplica otra sombra al panel completo.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -24,3 +31,17 @@ Todas las propiedades son opcionales.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
 | `color` | `string` | `"#454077"` | Color CSS de la sombra. |
 | `onChange` | `(shadow: string) => void` | — | Recibe el valor de la sombra al mover un deslizador, por ejemplo `13px 16px 24px #454077`. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof ShadowBench>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `stage`, `preview`, `controls`, `control`, `slider`, `value`, `codeLabel`, `code`.
+- `Label` · `heading`, `preview`, `horizontal`, `vertical`, `blur`, `code`.

@@ -1,5 +1,6 @@
 ---
 title: FocusDial
+customizable: true
 description: Inicia un temporizador, páusalo y recibe un aviso cuando finaliza la sesión.
 ---
 
@@ -9,7 +10,13 @@ Pulsa «Iniciar». Cuando el contador baje de 00:06, pulsa «Pausar» y después
 
 <ComponentExample name="focus-dial" />
 
-## Ejemplo
+## Personalización
+
+Inicia la cuenta y cambia de tema. `theme.primary` pinta el progreso y `theme.track` define el fondo del anillo. `styles.running` cambia el botón mientras el reloj está en marcha.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -24,3 +31,17 @@ Todas las propiedades son opcionales.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
 | `minutes` | `number` | `25` | Duración en minutos. Acepta fracciones: `0.1` equivale a seis segundos. |
 | `onComplete` | `() => void` | — | Se ejecuta al llegar a cero. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof FocusDial>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `ring`, `timer`, `status`, `controls`, `toggleButton`, `resetButton`, `running`.
+- `Label` · `heading`, `complete`, `running`, `ready`, `paused`, `pause`, `start`, `resume`, `reset`.

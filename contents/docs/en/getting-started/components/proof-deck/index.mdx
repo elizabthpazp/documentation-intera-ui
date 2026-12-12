@@ -1,5 +1,6 @@
 ---
 title: ProofDeck
+customizable: true
 description: Browse a series of proofs and bookmark the plates you want to print again.
 ---
 
@@ -9,9 +10,15 @@ Use the previous and next buttons to browse the plates. Toggle the bookmark to s
 
 <ComponentExample name="proof-deck" />
 
+## Customization
+
+Bookmark a plate and change the accent. `styles.saved` applies to the active bookmark and `styles.favorite` to each shortcut in the list.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
 Send the selected plate to the press in the [Print workshop](/en/docs/getting-started/components/print-workshop).
 
-## Example
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -28,3 +35,19 @@ Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` install
 | `onChange` | `(id: string) => void` | — | Receives the selected proof ID. |
 | `onShortlistChange` | `(ids: string[]) => void` | — | Receives all bookmarked IDs when a proof is saved or removed. |
 | `label` | `string` | `"Matriz"` | Accessible name and heading for the deck. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Replacement icon components. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof ProofDeck>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `header`, `heading`, `count`, `stack`, `backSheet`, `middleSheet`, `preview`, `favoriteButton`, `favorites`, `favoritesLabel`, `favorite`, `controls`, `previousButton`, `caption`, `nextButton`, `saved`.
+- `Label` · `previous`, `next`, `favorites`, `bookmark`.
+- `Icon` · `Bookmark`, `ArrowLeft`, `ArrowRight`.

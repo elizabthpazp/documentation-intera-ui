@@ -1,15 +1,22 @@
 ---
 title: SeatAtlas
+customizable: true
 description: Choose available seats on a seating chart and receive their IDs on confirmation.
 ---
 
 ## Preview
 
-Select A1 and B2, then press “Confirmar selección”. If you pick them in that order, `onConfirm` receives `["A1","B2"]`. A2 and B3 are occupied and marked ×. Tab through the available seats and press Space to toggle a seat.
+Select A1 and B2, then press “Confirm selection”. If you pick them in that order, `onConfirm` receives `["A1","B2"]`. A2 and B3 are occupied and marked ×. Tab through the available seats and press Space to toggle a seat.
 
 <ComponentExample name="seat-atlas" />
 
-## Example
+## Customization
+
+Try two accents with a seat selected. Use `styles.selectedSeat` for the selection and `styles.occupiedSeat` for booked seats.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -26,3 +33,19 @@ All props are optional.
 | `seatsPerRow` | `number` | `6` | Seat count per row. Numbering starts at 1. |
 | `occupied` | `string[]` | `["A2", "B4", "D1"]` | IDs of occupied seats. |
 | `onConfirm` | `(seats: string[]) => void` | — | Receives the selected seat IDs on confirmation. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Replacement icon components. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof SeatAtlas>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `stage`, `map`, `row`, `rowLabel`, `seat`, `legend`, `summary`, `confirmButton`, `occupiedSeat`, `selectedSeat`, `availableSeat`, `confirmed`.
+- `Label` · `heading`, `stage`, `occupied`, `confirmed`, `selection`, `empty`, `confirm`.
+- `Icon` · `Armchair`.

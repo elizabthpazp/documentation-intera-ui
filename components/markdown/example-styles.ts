@@ -55,6 +55,9 @@ export type Settings = {
   mode: "auto" | "light" | "dark";
   font: keyof typeof fonts;
   palette: number;
+  accent?: string;
+  background?: string;
+  foreground?: string;
   radius: number;
   size: number;
   elevation: boolean;
@@ -68,13 +71,31 @@ export function initialSettings(name: ExampleName): Settings {
   };
 }
 
+function channels(hex: string) {
+  return [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16));
+}
+
+function mixColors(accent: string, surface: string, ratio: number) {
+  const base = channels(surface);
+  const values = channels(accent).map((value, i) => Math.round(value * ratio + base[i] * (1 - ratio)));
+  return "#" + values.map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
+function contrastText(hex: string) {
+  const [r, g, b] = channels(hex).map(value => {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#000000" : "#ffffff";
+}
+
 export function exampleProps(name: ExampleName, settings: Settings, dark: boolean, en: boolean) {
   const { palette, radius, size, font, elevation, title } = settings;
-  const primary = palettes[palette][dark ? "dark" : "light"];
-  const text = dark ? "#f7f7fa" : "#1a1925";
+  const primary = settings.accent ?? palettes[palette][dark ? "dark" : "light"];
+  const text = settings.foreground ?? (dark ? "#f7f7fa" : "#1a1925");
   const surface = dark ? "#17171d" : "#ffffff";
   const line = dark ? "#ffffff38" : "#15152c33";
-  const panel = `color-mix(in srgb, ${primary} 8%, ${surface})`;
+  const panel = settings.background ?? mixColors(primary, surface, 0.08);
   const theme = {
     backgroundColor: panel, text, primary, fontFamily: fonts[font], fontSize: size,
     borderRadius: radius, colorScheme: dark ? "dark" : "light",
@@ -82,8 +103,8 @@ export function exampleProps(name: ExampleName, settings: Settings, dark: boolea
     overflowWrap: "anywhere",
   } as const;
   const heading = { fontSize: "1.5em", fontWeight: 650, lineHeight: 1.25 };
-  const button = { borderRadius: Math.round(radius / 2), color: surface, backgroundColor: primary };
-  const field = { color: text, backgroundColor: surface, borderColor: line, borderRadius: button.borderRadius };
+  const button = { borderRadius: Math.round(radius / 2), color: contrastText(primary), backgroundColor: primary };
+  const field = { color: contrastText(surface), backgroundColor: surface, borderColor: line, borderRadius: button.borderRadius };
   const caption = { fontSize: "0.83em" };
   const headingText = title.trim() || defaults[name].title[en ? 1 : 0];
 
@@ -93,7 +114,7 @@ export function exampleProps(name: ExampleName, settings: Settings, dark: boolea
     labels: en ? { previous: "Previous plate", next: "Next plate", favorites: "Favorites", bookmark: "Bookmark" } : undefined,
     styles: {
       heading, count: caption, preview: { borderRadius: button.borderRadius },
-      favoriteButton: { color: palettes[palette].light }, saved: { ...button, borderRadius: "50%" },
+      favoriteButton: { color: settings.accent ?? palettes[palette].light }, saved: { ...button, borderRadius: "50%" },
       caption: { color: primary }, favorite: button,
     },
   };
@@ -131,7 +152,7 @@ export function exampleProps(name: ExampleName, settings: Settings, dark: boolea
       },
       styles: {
         heading, stage: caption, legend: caption, seat: { borderColor: line },
-        availableSeat: { backgroundColor: surface }, selectedSeat: button,
+        availableSeat: { backgroundColor: surface, color: field.color }, selectedSeat: button,
         occupiedSeat: { opacity: 0.65, backgroundColor: line },
         confirmButton: button, confirmed: { opacity: 0.85 },
       },
@@ -157,10 +178,10 @@ export function exampleProps(name: ExampleName, settings: Settings, dark: boolea
       },
       color: primary,
       styles: {
-        heading, controls: { backgroundColor: surface },
+        heading, controls: { backgroundColor: panel },
         control: { gridTemplateColumns: "auto minmax(48px, 1fr) 3em", ...caption },
         slider: { minWidth: 0 }, preview: { borderRadius: radius },
-        code: { ...caption, backgroundColor: text, color: surface },
+        code: { ...caption, backgroundColor: text, color: contrastText(text) },
       },
     },
     "focus-dial": {

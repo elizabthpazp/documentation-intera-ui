@@ -1,15 +1,22 @@
 ---
 title: ShadowBench
+customizable: true
 description: Adjust a shadow and copy the CSS declaration that reproduces the preview.
 ---
 
 ## Preview
 
-Drag the “Horizontal”, “Vertical” and “Desenfoque” sliders, or focus each slider and use the arrow keys. Focusing “CSS para copiar” selects the complete `box-shadow` declaration. Use Ctrl+C, ⌘C or Copy in the mobile text selection menu.
+Drag the “Horizontal”, “Vertical” and “Blur” sliders, or focus each slider and use the arrow keys. Focusing “CSS to copy” selects the complete `box-shadow` declaration. Use Ctrl+C, ⌘C or Copy in the mobile text selection menu.
 
 <ComponentExample name="shadow-bench" />
 
-## Example
+## Customization
+
+This demo links the accent to both `color`, used in the copied CSS, and `theme.primary`, used for the sliders. `theme.shadow` adds a separate shadow to the whole panel.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -24,3 +31,17 @@ All props are optional.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
 | `color` | `string` | `"#454077"` | CSS shadow color. |
 | `onChange` | `(shadow: string) => void` | — | Receives the shadow value when a slider moves, for example `13px 16px 24px #454077`. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof ShadowBench>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `stage`, `preview`, `controls`, `control`, `slider`, `value`, `codeLabel`, `code`.
+- `Label` · `heading`, `preview`, `horizontal`, `vertical`, `blur`, `code`.

@@ -1,5 +1,6 @@
 ---
 title: InkDuos
+customizable: true
 description: Selecciona un par de tintas y copia sus colores como variables CSS.
 ---
 
@@ -9,9 +10,15 @@ Elige una muestra y pulsa «Copiar CSS» para llevarte `--intera-ink` y `--inter
 
 <ComponentExample name="ink-duos" />
 
+## Personalización
+
+El acento resalta la muestra activa. Usa `styles.selectedSwatch` para modificar su contorno y `options` para definir las tintas que se copian.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
 Prueba cómo cambia la estampa al elegir otro par en el [Taller de impresión](/es/docs/getting-started/components/print-workshop).
 
-## Ejemplo
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -27,3 +34,19 @@ Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` inst
 | `value` | `string` | — | ID del par seleccionado en modo controlado. La selección inicial es el primer par. |
 | `onChange` | `(id: string) => void` | — | Recibe el ID del par elegido. |
 | `label` | `string` | `"Dúo de tintas"` | Leyenda del grupo de muestras. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Componentes que sustituyen los iconos. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof InkDuos>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `options`, `option`, `input`, `swatch`, `name`, `footer`, `colors`, `copyButton`, `copyLabel`, `manual`, `code`, `selectedSwatch`.
+- `Label` · `copy`, `copied`, `manual`.
+- `Icon` · `Check`, `Copy`.

@@ -170,6 +170,7 @@ async function parseMdx<Frontmatter>(rawMdx: string) {
 export type BaseMdxFrontmatter = {
   title: string;
   description: string;
+  customizable?: boolean;
 };
 
 export async function getDocsForSlug(slug: string, lang: string = "es") {
@@ -229,7 +230,7 @@ export function getPreviousNext(path: string) {
 
 function sluggify(text: string) {
   const slug = text.toLowerCase().replace(/\s+/g, "-");
-  return slug.replace(/[^a-z0-9-]/g, "");
+  return slug.replace(/[^\p{L}\p{N}_-]/gu, "");
 }
 
 function getDocsContentPath(slug: string, lang: string = "es") {

@@ -1,5 +1,6 @@
 ---
 title: PennySplit
+customizable: true
 description: Split a bill and its tip while accounting for every cent.
 ---
 
@@ -9,7 +10,13 @@ The bill starts at €10 for three people with a 0% tip. Two pay €3.33 each an
 
 <ComponentExample name="penny-split" />
 
-## Example
+## Customization
+
+Choose a tip to see the accent on `selectedTip`. Set `locale` for number formatting and `currency` for the currency.
+
+**Site** follows the page theme. Try **Light** or **Dark** and change the typeface, accent and corners. **View props** shows the current values. **Copy styled TSX** includes your design.
+
+## Minimal example
 
 Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.6.0` installed.
 
@@ -24,3 +31,18 @@ All props are optional.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
 | `initialAmount` | `number` | `43.5` | Initial bill amount in the main currency unit. |
 | `currency` | `string` | `"EUR"` | Currency code used for formatting and precision, such as `EUR`. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Root styles including `fontFamily`, `fontSize`, `backgroundColor` and `borderRadius`. |
+| `className` | `string` | — | CSS classes on the container. |
+| `style` | `React.CSSProperties` | — | Final container styles. These override `theme` and `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Classes by part or state. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Inline styles by part. State styles override base part styles. |
+| `labels` | `Partial<Record<Label, string>>` | — | Interface text. Supply just the labels you want to change. |
+| `locale` | `string` | `"es-ES"` | Locale used by `Intl`. |
+
+### Customization keys
+
+The type names in this table summarize the supported keys. Use `React.ComponentProps<typeof PennySplit>` to read the types directly from the component.
+
+- `ThemeColors` accepts optional `primary`, `text` and `track` strings plus `shadow` of type `React.CSSProperties["boxShadow"]`.
+- `Part` · `root`, `heading`, `amountLabel`, `amount`, `people`, `peopleLabel`, `controls`, `decrease`, `count`, `increase`, `tips`, `tipLabel`, `choices`, `tip`, `summary`, `total`, `share`, `selectedTip`.
+- `Label` · `heading`, `amount`, `people`, `decrease`, `increase`, `tip`, `total`, `error`.

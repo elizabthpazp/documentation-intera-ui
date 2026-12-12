@@ -1,5 +1,6 @@
 ---
 title: SeatAtlas
+customizable: true
 description: Elige butacas libres en un plano y recibe sus identificadores al confirmar.
 ---
 
@@ -9,7 +10,13 @@ Selecciona A1 y B2 y pulsa «Confirmar selección». El resultado de `onConfirm`
 
 <ComponentExample name="seat-atlas" />
 
-## Ejemplo
+## Personalización
+
+Prueba dos colores de acento con una butaca marcada. Usa `styles.selectedSeat` para la selección y `styles.occupiedSeat` para las ocupadas.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -26,3 +33,19 @@ Todas las propiedades son opcionales.
 | `seatsPerRow` | `number` | `6` | Número de butacas de cada fila. La numeración empieza en 1. |
 | `occupied` | `string[]` | `["A2", "B4", "D1"]` | Identificadores de las butacas ocupadas. |
 | `onConfirm` | `(seats: string[]) => void` | — | Recibe los identificadores seleccionados al confirmar. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+| `icons` | `Partial<Record<Icon, React.ElementType>>` | — | Componentes que sustituyen los iconos. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof SeatAtlas>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `stage`, `map`, `row`, `rowLabel`, `seat`, `legend`, `summary`, `confirmButton`, `occupiedSeat`, `selectedSeat`, `availableSeat`, `confirmed`.
+- `Label` · `heading`, `stage`, `occupied`, `confirmed`, `selection`, `empty`, `confirm`.
+- `Icon` · `Armchair`.

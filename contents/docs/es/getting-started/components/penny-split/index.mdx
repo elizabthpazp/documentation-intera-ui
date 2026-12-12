@@ -1,5 +1,6 @@
 ---
 title: PennySplit
+customizable: true
 description: Reparte una cuenta y su propina sin perder céntimos por redondeo.
 ---
 
@@ -9,7 +10,13 @@ La cuenta empieza en 10 € para tres personas con un 0 % de propina. Dos pagan 
 
 <ComponentExample name="penny-split" />
 
-## Ejemplo
+## Personalización
+
+Elige una propina para ver el acento en `selectedTip`. Cambia `locale` para dar formato a los importes y `currency` para usar otra moneda.
+
+El modo **Sitio** sigue el tema de la página. Prueba **Claro** u **Oscuro** y ajusta la tipografía, el acento y las esquinas. **Ver props** muestra los valores actuales y **Copiar TSX personalizado** incluye el diseño elegido.
+
+## Ejemplo mínimo
 
 Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.6.0` instalado.
 
@@ -24,3 +31,18 @@ Todas las propiedades son opcionales.
 | `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
 | `initialAmount` | `number` | `43.5` | Importe inicial expresado en la unidad principal de la moneda. |
 | `currency` | `string` | `"EUR"` | Código de moneda para el formato y la precisión, por ejemplo `EUR`. |
+| `theme` | `React.CSSProperties & ThemeColors` | — | Estilos de la raíz, como `fontFamily`, `fontSize`, `backgroundColor` y `borderRadius`. |
+| `className` | `string` | — | Clases CSS del contenedor. |
+| `style` | `React.CSSProperties` | — | Estilos finales del contenedor. Tienen prioridad sobre `theme` y `styles.root`. |
+| `classNames` | `Partial<Record<Part, string>>` | — | Clases por parte o estado. |
+| `styles` | `Partial<Record<Part, React.CSSProperties>>` | — | Estilos en línea por parte. El estado tiene prioridad sobre la parte base. |
+| `labels` | `Partial<Record<Label, string>>` | — | Textos de la interfaz. Puedes sustituir solo los que necesites. |
+| `locale` | `string` | `"es-ES"` | Configuración regional para `Intl`. |
+
+### Claves de personalización
+
+Los nombres de tipo de esta tabla resumen las claves admitidas. Consulta `React.ComponentProps<typeof PennySplit>` para obtener los tipos directamente del componente.
+
+- `ThemeColors` admite `primary`, `text` y `track` de tipo `string`, además de `shadow` de tipo `React.CSSProperties["boxShadow"]`. Todos son opcionales.
+- `Part` · `root`, `heading`, `amountLabel`, `amount`, `people`, `peopleLabel`, `controls`, `decrease`, `count`, `increase`, `tips`, `tipLabel`, `choices`, `tip`, `summary`, `total`, `share`, `selectedTip`.
+- `Label` · `heading`, `amount`, `people`, `decrease`, `increase`, `tip`, `total`, `error`.
