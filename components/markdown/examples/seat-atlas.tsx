@@ -4,12 +4,13 @@ import { useState } from "react";
 import { SeatAtlas } from "@elizabthpazp/intera-ui";
 import "@elizabthpazp/intera-ui/dist/globals.css";
 
-export default function SeatAtlasExample() {
+export default function Example(props: Partial<React.ComponentProps<typeof SeatAtlas>>) {
   const [confirmed, setConfirmed] = useState<string[]>([]);
 
   return (
     <>
       <SeatAtlas
+        {...props}
         headingAs="h3"
         rows={["A", "B"]}
         seatsPerRow={4}

@@ -7,7 +7,7 @@
       "dependencies": {
         "@docsearch/css": "^3.9.0",
         "@docsearch/react": "^3.9.0",
-        "@elizabthpazp/intera-ui": "1.5.0",
+        "@elizabthpazp/intera-ui": "^1.6.0",
         "@radix-ui/react-accordion": "^1.2.20",
         "@radix-ui/react-avatar": "^1.2.6",
         "@radix-ui/react-collapsible": "^1.1.20",
@@ -98,7 +98,7 @@
 
     "@docsearch/react": ["@docsearch/react@3.9.0", "", { "dependencies": { "@algolia/autocomplete-core": "1.17.9", "@algolia/autocomplete-preset-algolia": "1.17.9", "@docsearch/css": "3.9.0", "algoliasearch": "^5.14.2" }, "peerDependencies": { "@types/react": ">= 16.8.0 < 20.0.0", "react": ">= 16.8.0 < 20.0.0", "react-dom": ">= 16.8.0 < 20.0.0", "search-insights": ">= 1 < 3" }, "optionalPeers": ["@types/react", "react", "react-dom", "search-insights"] }, "sha512-mb5FOZYZIkRQ6s/NWnM98k879vu5pscWqTLubLFBO87igYYT4VzVazh4h5o/zCvTIZgEt3PvsCOMOswOUo9yHQ=="],
 
-    "@elizabthpazp/intera-ui": ["@elizabthpazp/intera-ui@1.5.0", "", { "dependencies": { "clsx": "^2.1.1", "tailwind-merge": "^3.6.0" }, "peerDependencies": { "framer-motion": ">=6.0.0", "lucide-react": ">=0.300.0", "next": ">=13.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "tailwindcss": ">=3.0.0" }, "optionalPeers": ["next", "tailwindcss"] }, "sha512-WN85a8/LOyS8LVAGSL+YIXxBPklqGHCM1PI5/8HJyH2qBjyWs9VrpxS+6O7u/OVIZRjBk1R4WIUcyBzoKFme9A=="],
+    "@elizabthpazp/intera-ui": ["@elizabthpazp/intera-ui@1.6.0", "", { "dependencies": { "clsx": "^2.1.1", "tailwind-merge": "^3.6.0" }, "peerDependencies": { "framer-motion": ">=6.0.0", "lucide-react": ">=0.300.0", "next": ">=13.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "tailwindcss": ">=3.0.0" }, "optionalPeers": ["next", "tailwindcss"] }, "sha512-XLPjVz0C3/Nm+JhiJl5NvzsjBUufp+HBJ3kVm4Tz8rhS0OR8EKlJXlK5LuvSU5zxTut3QBL9EaUtBmvfqn6fkw=="],
 
     "@emnapi/core": ["@emnapi/core@1.10.0", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw=="],
 

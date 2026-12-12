@@ -16,7 +16,13 @@ const duos = [
   { id: "rosa", label: "Ciruela / rosa", ink: "#55345f", overprint: "#e0859b" },
 ];
 
-export default function PrintWorkshop() {
+type WorkshopProps = {
+  deck?: Partial<React.ComponentProps<typeof ProofDeck>>;
+  inks?: Partial<React.ComponentProps<typeof InkDuos>>;
+  press?: React.ComponentProps<typeof PressPrint>;
+};
+
+export default function Example({ deck, inks, press }: WorkshopProps) {
   const [plateId, setPlateId] = useState<string>(plates[0].id);
   const [duoId, setDuoId] = useState(duos[0].id);
   const plate = plates.find(item => item.id === plateId) ?? plates[0];
@@ -39,10 +45,11 @@ export default function PrintWorkshop() {
   return (
     <div className="grid gap-6">
       <div className="grid gap-6 md:grid-cols-2">
-        <ProofDeck items={proofs} value={plate.id} onChange={setPlateId} />
-        <InkDuos options={duos} value={duo.id} onChange={setDuoId} />
+        <ProofDeck {...deck} items={proofs} value={plate.id} onChange={setPlateId} />
+        <InkDuos {...inks} options={duos} value={duo.id} onChange={setDuoId} />
       </div>
       <PressPrint
+        {...press}
         title={plate.label}
         form={plate.id}
         edition={plate.edition}

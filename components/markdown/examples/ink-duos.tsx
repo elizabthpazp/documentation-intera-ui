@@ -8,6 +8,6 @@ const options = [
   { id: "ocre", label: "Bosque / ocre", ink: "#18594e", overprint: "#d89a39" },
 ];
 
-export default function InkDuosExample() {
-  return <InkDuos options={options} />;
+export default function Example(props: Partial<React.ComponentProps<typeof InkDuos>>) {
+  return <InkDuos {...props} options={options} />;
 }

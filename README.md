@@ -9,13 +9,13 @@ Welcome to the official documentation for `InteraUI`, a modular and reusable com
 To install `intera-ui` in your project, use npm:
 
 ```bash
-npm install @elizabthpazp/intera-ui@1.5.0
+npm install @elizabthpazp/intera-ui@1.6.0
 ```
 
 Or with yarn:
 
 ```bash
-yarn add @elizabthpazp/intera-ui@1.5.0
+yarn add @elizabthpazp/intera-ui@1.6.0
 ```
 
 ---

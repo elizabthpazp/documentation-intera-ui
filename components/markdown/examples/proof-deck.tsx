@@ -17,6 +17,6 @@ const items = [
   proof("wave", "Marea", "≈"),
 ];
 
-export default function ProofDeckExample() {
-  return <ProofDeck items={items} />;
+export default function Example(props: Partial<React.ComponentProps<typeof ProofDeck>>) {
+  return <ProofDeck {...props} items={items} />;
 }
