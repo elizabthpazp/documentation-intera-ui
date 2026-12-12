@@ -25,6 +25,7 @@ function translateRouteTitle(href: string, t: any): string | null {
   if (normalized === "/getting-started/quick-start-guide") return t.routes.quickStart;
   if (normalized === "/getting-started/project-structure") return t.routes.projectStructure;
   if (normalized === "/getting-started/components") return t.routes.components;
+  if (normalized === "/getting-started/components/print-workshop") return t.routes.printWorkshop;
   // also handle href that already is just /getting-started (without docs prefix) for top level
   if (href.endsWith("/getting-started")) return t.routes.gettingStarted;
   return null;

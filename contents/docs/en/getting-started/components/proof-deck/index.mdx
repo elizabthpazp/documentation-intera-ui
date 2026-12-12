@@ -1,0 +1,30 @@
+---
+title: ProofDeck
+description: Browse a series of proofs and bookmark the plates you want to print again.
+---
+
+## Preview
+
+Use the previous and next buttons to browse the plates. Toggle the bookmark to save or remove the current plate. Select a favorite by name to return to it.
+
+<ComponentExample name="proof-deck" />
+
+Send the selected plate to the press in the [Print workshop](/en/docs/getting-started/components/print-workshop).
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="proof-deck" />
+
+## Props
+
+`Proof = { id: string; label: string; preview: React.ReactNode }`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `Proof[]` | — | Required. Proofs in browsing order. |
+| `value` | `string` | — | Selected proof ID in controlled mode. Selection starts with the first proof. |
+| `onChange` | `(id: string) => void` | — | Receives the selected proof ID. |
+| `onShortlistChange` | `(ids: string[]) => void` | — | Receives all bookmarked IDs when a proof is saved or removed. |
+| `label` | `string` | `"Matriz"` | Accessible name and heading for the deck. |

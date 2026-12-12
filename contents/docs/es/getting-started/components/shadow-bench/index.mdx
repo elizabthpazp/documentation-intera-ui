@@ -1,0 +1,26 @@
+---
+title: ShadowBench
+description: Ajusta una sombra y copia la declaración CSS que reproduce la vista previa.
+---
+
+## Vista previa
+
+Mueve «Horizontal», «Vertical» y «Desenfoque», o enfoca cada deslizador y pulsa las flechas. En «CSS para copiar» se selecciona la declaración `box-shadow` completa al recibir el foco. Cópiala con Ctrl+C, ⌘C o la opción Copiar del menú de selección en móvil.
+
+<ComponentExample name="shadow-bench" />
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="shadow-bench" />
+
+## Propiedades
+
+Todas las propiedades son opcionales.
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
+| `color` | `string` | `"#454077"` | Color CSS de la sombra. |
+| `onChange` | `(shadow: string) => void` | — | Recibe el valor de la sombra al mover un deslizador, por ejemplo `13px 16px 24px #454077`. |

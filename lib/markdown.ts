@@ -55,6 +55,7 @@ import DropVaultPreview from "@/components/markdown/drop-vault";
 import SlotPickerPreview from "@/components/markdown/slot-picker";
 import PriceForgePreview from "@/components/markdown/price-forge";
 import FlowBoardPreview from "@/components/markdown/flow-board";
+import { ComponentExample, readComponentExample, type ComponentExampleProps } from "@/components/markdown/component-example";
 import { InstallCommand } from "@/components/install-command";
 import { Stepper, StepperItem } from "@/components/markdown/stepper";
 import Image from "@/components/markdown/image";
@@ -118,6 +119,8 @@ const components = {
   SlotPickerPreview,
   PriceForgePreview,
   FlowBoardPreview,
+  ComponentExample,
+  ComponentExampleCode,
   InstallCommand,
   Stepper,
   StepperItem,
@@ -134,6 +137,12 @@ const components = {
 };
 
 // can be used for other pages like blogs, Guides etc
+async function ComponentExampleCode({ name }: ComponentExampleProps): Promise<React.ReactElement> {
+  const source = await readComponentExample(name);
+  const { content } = await parseMdx(["```tsx", source.trimEnd(), "```"].join("\n"));
+  return content;
+}
+
 async function parseMdx<Frontmatter>(rawMdx: string) {
   return await compileMDX<Frontmatter>({
     source: rawMdx,

@@ -1,0 +1,28 @@
+---
+title: SeatAtlas
+description: Choose available seats on a seating chart and receive their IDs on confirmation.
+---
+
+## Preview
+
+Select A1 and B2, then press “Confirmar selección”. If you pick them in that order, `onConfirm` receives `["A1","B2"]`. A2 and B3 are occupied and marked ×. Tab through the available seats and press Space to toggle a seat.
+
+<ComponentExample name="seat-atlas" />
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="seat-atlas" />
+
+## Props
+
+All props are optional.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
+| `rows` | `string[]` | `["A", "B", "C", "D"]` | Row labels, in order. |
+| `seatsPerRow` | `number` | `6` | Seat count per row. Numbering starts at 1. |
+| `occupied` | `string[]` | `["A2", "B4", "D1"]` | IDs of occupied seats. |
+| `onConfirm` | `(seats: string[]) => void` | — | Receives the selected seat IDs on confirmation. |

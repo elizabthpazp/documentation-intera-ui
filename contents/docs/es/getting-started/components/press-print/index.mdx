@@ -1,0 +1,30 @@
+---
+title: PressPrint
+description: Estampa una matriz a dos tintas, ajusta el registro y descarga el cartel en PNG.
+---
+
+## Vista previa
+
+Arrastra la estampa en horizontal para desplazar la segunda tinta. Con el teclado, pulsa Tab hasta «Registro de tinta» y usa las flechas. «Descargar PNG» guarda el diseño actual a 2400 px de ancho y conserva la proporción de la vista previa.
+
+<ComponentExample name="press-print" />
+
+Elige la matriz y las dos tintas en el [Taller de impresión](/es/docs/getting-started/components/print-workshop).
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="press-print" />
+
+## Propiedades
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Órbita"` | Título impreso en el cartel y en el nombre del archivo. |
+| `form` | `"orbit" \| "fold" \| "wave"` | `"orbit"` | Geometría de la matriz. |
+| `ink` | `string` | `"#243d9b"` | Color de la primera tinta. |
+| `overprint` | `string` | `"#ed7156"` | Color de la segunda tinta. |
+| `edition` | `string` | `"01"` | Número o nombre de la prueba. |
+| `defaultOffset` | `number` | `5` | Registro inicial en unidades enteras, de −20 a 20. |
+| `onOffsetChange` | `(offset: number) => void` | — | Recibe el nuevo registro durante el ajuste. |

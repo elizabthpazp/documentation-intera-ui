@@ -1,0 +1,30 @@
+---
+title: ProofDeck
+description: Recorre las pruebas de una serie y marca las matrices que quieras volver a estampar.
+---
+
+## Vista previa
+
+Usa los botones de matriz anterior y siguiente para recorrer la serie. El marcador guarda o quita la matriz actual. Pulsa el nombre de una favorita para volver a ella.
+
+<ComponentExample name="proof-deck" />
+
+Lleva la matriz seleccionada a la prensa en el [Taller de impresión](/es/docs/getting-started/components/print-workshop).
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="proof-deck" />
+
+## Propiedades
+
+`Proof = { id: string; label: string; preview: React.ReactNode }`
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `items` | `Proof[]` | — | Obligatoria. Pruebas en orden de navegación. |
+| `value` | `string` | — | ID de la prueba seleccionada en modo controlado. La selección inicial es la primera prueba. |
+| `onChange` | `(id: string) => void` | — | Recibe el ID de la prueba elegida. |
+| `onShortlistChange` | `(ids: string[]) => void` | — | Recibe todos los IDs favoritos al marcar o desmarcar una prueba. |
+| `label` | `string` | `"Matriz"` | Nombre accesible y encabezado de la baraja. |

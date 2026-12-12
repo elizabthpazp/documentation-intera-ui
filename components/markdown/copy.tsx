@@ -3,9 +3,11 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { useState } from "react";
+import { useLanguage } from "../contexts/language-provider";
 
 export default function Copy({ content }: { content: string }) {
   const [isCopied, setIsCopied] = useState(false);
+  const { lang } = useLanguage();
 
   async function handleCopy() {
     await navigator.clipboard.writeText(content);
@@ -19,6 +21,7 @@ export default function Copy({ content }: { content: string }) {
   return (
     <Button
       variant="secondary"
+      aria-label={lang === "es" ? "Copiar código" : "Copy code"}
       className="border"
       size="xs"
       onClick={handleCopy}

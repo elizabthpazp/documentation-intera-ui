@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/docs/**": ["./components/markdown/examples/*.tsx"],
+  },
   /* config options here */
   images: {
     remotePatterns: [

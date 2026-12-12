@@ -1,0 +1,28 @@
+---
+title: SeatAtlas
+description: Elige butacas libres en un plano y recibe sus identificadores al confirmar.
+---
+
+## Vista previa
+
+Selecciona A1 y B2 y pulsa «Confirmar selección». El resultado de `onConfirm` será `["A1","B2"]` si las eliges en ese orden. A2 y B3 están ocupadas y llevan una ×. Puedes recorrer las butacas libres con Tab y cambiar su selección con Espacio.
+
+<ComponentExample name="seat-atlas" />
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="seat-atlas" />
+
+## Propiedades
+
+Todas las propiedades son opcionales.
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
+| `rows` | `string[]` | `["A", "B", "C", "D"]` | Etiquetas de las filas, en orden. |
+| `seatsPerRow` | `number` | `6` | Número de butacas de cada fila. La numeración empieza en 1. |
+| `occupied` | `string[]` | `["A2", "B4", "D1"]` | Identificadores de las butacas ocupadas. |
+| `onConfirm` | `(seats: string[]) => void` | — | Recibe los identificadores seleccionados al confirmar. |

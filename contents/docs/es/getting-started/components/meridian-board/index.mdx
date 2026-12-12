@@ -1,0 +1,28 @@
+---
+title: MeridianBoard
+description: Compara la fecha y la hora local de tres ciudades a partir de un mismo instante UTC.
+---
+
+## Vista previa
+
+El 15 de enero de 2026 a las 16:00 UTC son las 17:00 en Madrid, las 10:00 en Ciudad de México y la 01:00 **del 16 de enero** en Tokio. Cambia «Fecha UTC» y «Hora UTC» para comparar las horas y las fechas de las tres ciudades.
+
+<ComponentExample name="meridian-board" />
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="meridian-board" />
+
+## Propiedades
+
+Todas las propiedades son opcionales.
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
+| `zones` | `string[][]` | Las tres zonas de abajo | Lista de pares `[ciudad, zona IANA]`, en orden de presentación. |
+| `initialDate` | `string` | — | Fecha UTC inicial en formato `YYYY-MM-DD`. Si se omite, se usa la fecha UTC actual al montar. |
+
+Las zonas predeterminadas son Madrid (`Europe/Madrid`), Ciudad de México (`America/Mexico_City`) y Tokio (`Asia/Tokyo`).

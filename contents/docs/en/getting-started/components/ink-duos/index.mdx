@@ -1,0 +1,29 @@
+---
+title: InkDuos
+description: Select an ink pair and copy its colors as CSS variables.
+---
+
+## Preview
+
+Select a swatch and press “Copiar CSS” to copy `--intera-ink` and `--intera-overprint`. You can also tab to the swatches and use the arrow keys to change pairs.
+
+<ComponentExample name="ink-duos" />
+
+See how changing the ink pair affects the print in the [Print workshop](/en/docs/getting-started/components/print-workshop).
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="ink-duos" />
+
+## Props
+
+`InkPair = { id: string; label: string; ink: string; overprint: string }`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `InkPair[]` | — | Required. Available ink pairs. |
+| `value` | `string` | — | Selected pair ID in controlled mode. Selection starts with the first pair. |
+| `onChange` | `(id: string) => void` | — | Receives the chosen pair ID. |
+| `label` | `string` | `"Dúo de tintas"` | Legend for the swatch group. |

@@ -1,0 +1,26 @@
+---
+title: PennySplit
+description: Reparte una cuenta y su propina sin perder céntimos por redondeo.
+---
+
+## Vista previa
+
+La cuenta empieza en 10 € para tres personas con un 0 % de propina. Dos pagan 3,33 € y una paga 3,34 €: así se reparte el céntimo sobrante. Prueba con un 10 % de propina y añade una persona con el botón +. Las cuatro pasarán a pagar 2,75 € cada una.
+
+<ComponentExample name="penny-split" />
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="penny-split" />
+
+## Propiedades
+
+Todas las propiedades son opcionales.
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
+| `initialAmount` | `number` | `43.5` | Importe inicial expresado en la unidad principal de la moneda. |
+| `currency` | `string` | `"EUR"` | Código de moneda para el formato y la precisión, por ejemplo `EUR`. |

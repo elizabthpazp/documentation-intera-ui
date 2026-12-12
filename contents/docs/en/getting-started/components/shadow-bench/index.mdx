@@ -1,0 +1,26 @@
+---
+title: ShadowBench
+description: Adjust a shadow and copy the CSS declaration that reproduces the preview.
+---
+
+## Preview
+
+Drag the “Horizontal”, “Vertical” and “Desenfoque” sliders, or focus each slider and use the arrow keys. Focusing “CSS para copiar” selects the complete `box-shadow` declaration. Use Ctrl+C, ⌘C or Copy in the mobile text selection menu.
+
+<ComponentExample name="shadow-bench" />
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="shadow-bench" />
+
+## Props
+
+All props are optional.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
+| `color` | `string` | `"#454077"` | CSS shadow color. |
+| `onChange` | `(shadow: string) => void` | — | Receives the shadow value when a slider moves, for example `13px 16px 24px #454077`. |

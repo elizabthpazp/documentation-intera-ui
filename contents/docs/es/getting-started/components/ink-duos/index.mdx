@@ -1,0 +1,29 @@
+---
+title: InkDuos
+description: Selecciona un par de tintas y copia sus colores como variables CSS.
+---
+
+## Vista previa
+
+Elige una muestra y pulsa «Copiar CSS» para llevarte `--intera-ink` y `--intera-overprint`. También puedes enfocar las muestras con Tab y cambiar de par con las flechas.
+
+<ComponentExample name="ink-duos" />
+
+Prueba cómo cambia la estampa al elegir otro par en el [Taller de impresión](/es/docs/getting-started/components/print-workshop).
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="ink-duos" />
+
+## Propiedades
+
+`InkPair = { id: string; label: string; ink: string; overprint: string }`
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `options` | `InkPair[]` | — | Obligatoria. Pares de tintas disponibles. |
+| `value` | `string` | — | ID del par seleccionado en modo controlado. La selección inicial es el primer par. |
+| `onChange` | `(id: string) => void` | — | Recibe el ID del par elegido. |
+| `label` | `string` | `"Dúo de tintas"` | Leyenda del grupo de muestras. |

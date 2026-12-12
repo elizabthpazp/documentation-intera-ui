@@ -12,6 +12,7 @@ function translatePaginationTitle(href: string, fallback: string, t: any): strin
   if (href === "/getting-started/quick-start-guide") return t.routes.quickStart;
   if (href === "/getting-started/project-structure") return t.routes.projectStructure;
   if (href === "/getting-started/components") return t.routes.components;
+  if (href === "/getting-started/components/print-workshop") return t.routes.printWorkshop;
   // for component pages keep original title (ButtonCard etc.)
   return fallback;
 }

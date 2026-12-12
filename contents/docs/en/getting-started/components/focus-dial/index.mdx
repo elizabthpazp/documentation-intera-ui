@@ -1,0 +1,26 @@
+---
+title: FocusDial
+description: Start a timer, pause it and receive a notification when the session ends.
+---
+
+## Preview
+
+Press “Iniciar”. Once the timer drops below 00:06, press “Pausar” and then “Continuar”. At 00:00, `onComplete` increments the “Sesiones completadas” counter. Run another session to see the count go from one to two.
+
+<ComponentExample name="focus-dial" />
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="focus-dial" />
+
+## Props
+
+All props are optional.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
+| `minutes` | `number` | `25` | Duration in minutes. Fractional values are supported, so `0.1` gives a six-second session. |
+| `onComplete` | `() => void` | — | Called when the timer reaches zero. |

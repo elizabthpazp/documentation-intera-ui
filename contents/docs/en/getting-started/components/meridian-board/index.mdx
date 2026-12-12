@@ -1,0 +1,28 @@
+---
+title: MeridianBoard
+description: Compare the local date and time in three cities for the same UTC instant.
+---
+
+## Preview
+
+At 16:00 UTC on January 15, 2026, it is 17:00 in Madrid, 10:00 in Mexico City and 01:00 **on January 16** in Tokyo. Change “Fecha UTC” and “Hora UTC” to compare the local times and dates in all three cities.
+
+<ComponentExample name="meridian-board" />
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="meridian-board" />
+
+## Props
+
+All props are optional.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
+| `zones` | `string[][]` | The three zones below | Ordered list of `[city, IANA time zone]` pairs. |
+| `initialDate` | `string` | — | Initial UTC date in `YYYY-MM-DD` format. When omitted, the component uses the current UTC date on mount. |
+
+The default zones are Madrid (`Europe/Madrid`), Ciudad de México (`America/Mexico_City`) and Tokio (`Asia/Tokyo`).

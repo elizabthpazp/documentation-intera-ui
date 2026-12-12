@@ -1,0 +1,30 @@
+---
+title: PressPrint
+description: Print a two-ink plate, adjust its registration and download the poster as a PNG.
+---
+
+## Preview
+
+Drag horizontally across the print to shift the second ink. With a keyboard, tab to “Registro de tinta” and use the arrow keys. “Descargar PNG” saves the current design at 2400 px wide, preserving the preview’s aspect ratio.
+
+<ComponentExample name="press-print" />
+
+Choose the plate and both inks in the [Print workshop](/en/docs/getting-started/components/print-workshop).
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="press-print" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Órbita"` | Title used on the poster and in the file name. |
+| `form` | `"orbit" \| "fold" \| "wave"` | `"orbit"` | Plate geometry. |
+| `ink` | `string` | `"#243d9b"` | First ink color. |
+| `overprint` | `string` | `"#ed7156"` | Second ink color. |
+| `edition` | `string` | `"01"` | Proof number or name. |
+| `defaultOffset` | `number` | `5` | Initial registration in whole units from −20 to 20. |
+| `onOffsetChange` | `(offset: number) => void` | — | Receives the new registration as it changes. |

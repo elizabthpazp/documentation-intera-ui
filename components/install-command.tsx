@@ -9,10 +9,10 @@ import { useLanguage } from "@/components/contexts/language-provider";
 type Manager = "npm" | "yarn" | "pnpm" | "bun";
 
 const commands: Record<Manager, string> = {
-  npm: "npm install @elizabthpazp/intera-ui",
-  yarn: "yarn add @elizabthpazp/intera-ui",
-  pnpm: "pnpm add @elizabthpazp/intera-ui",
-  bun: "bun add @elizabthpazp/intera-ui",
+  npm: "npm install @elizabthpazp/intera-ui@1.5.0",
+  yarn: "yarn add @elizabthpazp/intera-ui@1.5.0",
+  pnpm: "pnpm add @elizabthpazp/intera-ui@1.5.0",
+  bun: "bun add @elizabthpazp/intera-ui@1.5.0",
 };
 
 const managers: { id: Manager; label: string }[] = [

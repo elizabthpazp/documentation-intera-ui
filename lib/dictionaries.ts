@@ -36,6 +36,7 @@ export const dictionaries = {
       quickStart: "Guía Rápida",
       projectStructure: "Estructura del Proyecto",
       components: "Componentes",
+      printWorkshop: "Taller de impresión",
     },
     common: {
       new: "Nuevo",
@@ -77,6 +78,7 @@ export const dictionaries = {
       quickStart: "Quick Start Guide",
       projectStructure: "Project Structure",
       components: "Components",
+      printWorkshop: "Print workshop",
     },
     common: {
       new: "New",

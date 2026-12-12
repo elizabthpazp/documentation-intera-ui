@@ -1,0 +1,26 @@
+---
+title: PennySplit
+description: Split a bill and its tip while accounting for every cent.
+---
+
+## Preview
+
+The bill starts at €10 for three people with a 0% tip. Two pay €3.33 each and one pays €3.34, accounting for the extra cent. Try a 10% tip and add a person with the + button. Each of the four people now pays €2.75.
+
+<ComponentExample name="penny-split" />
+
+## Example
+
+Copy this component into a TSX file with `@elizabthpazp/intera-ui@1.5.0` installed.
+
+<ComponentExampleCode name="penny-split" />
+
+## Props
+
+All props are optional.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level. The demo uses `h3` inside the preview section. |
+| `initialAmount` | `number` | `43.5` | Initial bill amount in the main currency unit. |
+| `currency` | `string` | `"EUR"` | Currency code used for formatting and precision, such as `EUR`. |

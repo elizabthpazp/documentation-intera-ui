@@ -1,0 +1,26 @@
+---
+title: FocusDial
+description: Inicia un temporizador, páusalo y recibe un aviso cuando finaliza la sesión.
+---
+
+## Vista previa
+
+Pulsa «Iniciar». Cuando el contador baje de 00:06, pulsa «Pausar» y después «Continuar». Al llegar a 00:00, `onComplete` incrementa el contador «Sesiones completadas». Puedes empezar otra sesión para verlo pasar de una a dos.
+
+<ComponentExample name="focus-dial" />
+
+## Ejemplo
+
+Copia este componente en un archivo TSX con `@elizabthpazp/intera-ui@1.5.0` instalado.
+
+<ComponentExampleCode name="focus-dial" />
+
+## Propiedades
+
+Todas las propiedades son opcionales.
+
+| Propiedad | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `headingAs` | `"h2" \| "h3" \| "h4"` | `"h2"` | Nivel del encabezado. La demo usa `h3` dentro de «Vista previa». |
+| `minutes` | `number` | `25` | Duración en minutos. Acepta fracciones: `0.1` equivale a seis segundos. |
+| `onComplete` | `() => void` | — | Se ejecuta al llegar a cero. |
